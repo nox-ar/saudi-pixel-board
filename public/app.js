@@ -135,8 +135,8 @@
 
   function hudInsets() {
     const mobile = window.innerWidth <= 720;
-    const top = mobile ? 156 : 132;
-    const bottom = mobile ? 168 : 108;
+    const top = mobile ? 222 : 184;
+    const bottom = mobile ? 250 : 150;
     const side = mobile ? 12 : 78;
     return { top, bottom, side };
   }
@@ -595,6 +595,7 @@
       } else if (msg.type === "placed") {
         startCooldown(msg.cooldownMs || cooldownMs);
         popSound();
+        noteOwnPlacement();
       } else if (msg.type === "cooldown") {
         startCooldown(msg.remainingMs || cooldownMs);
         toast("مهلة قصيرة قبل البيكسل الجاي");
@@ -673,10 +674,18 @@
     c.fillRect(pad - 10, headerH - 10, WIDTH * scale + 20, HEIGHT * scale + 20);
     c.drawImage(off, 0, 0, WIDTH, HEIGHT, pad, headerH, WIDTH * scale, HEIGHT * scale);
 
-    c.fillStyle = "#94a3b8";
-    c.font = "500 24px 'IBM Plex Sans Arabic', 'Noto Sans Arabic', sans-serif";
-    c.direction = "ltr";
-    c.fillText("ruckusar.site", out.width / 2, out.height - footerH / 2);
+    const footerTop = out.height - footerH;
+    const barGrad = c.createLinearGradient(0, footerTop, out.width, out.height);
+    barGrad.addColorStop(0, "#1d4ed8");
+    barGrad.addColorStop(0.55, "#2563eb");
+    barGrad.addColorStop(1, "#38bdf8");
+    c.fillStyle = barGrad;
+    c.fillRect(0, footerTop, out.width, footerH);
+    c.fillStyle = "#ffffff";
+    c.font = "700 28px 'IBM Plex Sans Arabic', 'Noto Sans Arabic', sans-serif";
+    c.direction = "rtl";
+    c.textAlign = "center";
+    c.fillText("برعاية Ruckus • مسابقات وفعاليات يومية • ruckusar.site", out.width / 2, footerTop + footerH / 2);
 
     const blob = await new Promise((resolve) => out.toBlob(resolve, "image/png"));
     if (blob) {
@@ -689,8 +698,8 @@
       setTimeout(() => URL.revokeObjectURL(a.href), 1500);
     }
 
-    const text = "ارسم معنا لايف في لوحة بيكسل السعودية 🎨🇸🇦 أنا أفزع لـ " + identity.city + "!";
-    const shareUrl = "https://twitter.com/intent/tweet?text=" + encodeURIComponent(text + "\n" + location.origin);
+    const text = "ارسم معنا لايف في لوحة بيكسل السعودية 🎨🇸🇦 أنا أفزع لـ " + identity.city + "! وفيه مسابقات وجوائز يومية في Ruckus 🏆";
+    const shareUrl = "https://twitter.com/intent/tweet?text=" + encodeURIComponent(text + "\n" + location.origin + "\nhttps://ruckusar.site");
     window.open(shareUrl, "_blank", "noopener,noreferrer");
   }
 
@@ -847,6 +856,46 @@
     muted = !muted;
     localStorage.setItem("spb_muted", muted ? "1" : "0");
     renderMute();
+  });
+
+
+  const RUCKUS_MESSAGES = [
+    "مسابقات يومية وجوائز في Ruckus — شارك الآن ←",
+    "تحديات وفعاليات كل أسبوع ومجتمع عربي كامل في Ruckus ←",
+    "عاجبتك الفزعة؟ مسابقات وجوائز أقوى تنتظرك داخل Ruckus ←",
+    "شات، ألعاب، ومسابقات يومية بدون قيود في Ruckus ←",
+  ];
+  let ruckusIndex = 0;
+  const ruckusMsg = document.getElementById("ruckusMsg");
+  setInterval(() => {
+    if (!ruckusMsg) return;
+    ruckusMsg.classList.add("swap");
+    setTimeout(() => {
+      ruckusIndex = (ruckusIndex + 1) % RUCKUS_MESSAGES.length;
+      ruckusMsg.textContent = RUCKUS_MESSAGES[ruckusIndex];
+      ruckusMsg.classList.remove("swap");
+    }, 250);
+  }, 6000);
+
+  const promoModal = document.getElementById("promoModal");
+  function hidePromo() {
+    if (promoModal) promoModal.hidden = true;
+  }
+  function maybeShowPromo() {
+    if (!promoModal) return;
+    if (sessionStorage.getItem("spb_ruckus_promo") === "1") return;
+    sessionStorage.setItem("spb_ruckus_promo", "1");
+    promoModal.hidden = false;
+  }
+  function noteOwnPlacement() {
+    const n = Number(sessionStorage.getItem("spb_own_pixels") || "0") + 1;
+    sessionStorage.setItem("spb_own_pixels", String(n));
+    if (n >= 3) maybeShowPromo();
+  }
+  document.getElementById("promoClose").addEventListener("click", hidePromo);
+  document.getElementById("promoLater").addEventListener("click", hidePromo);
+  promoModal.addEventListener("click", (e) => {
+    if (e.target === promoModal) hidePromo();
   });
 
   window.addEventListener("resize", resize);

@@ -578,3 +578,274 @@ button, input { font-family: inherit; }
 @media (prefers-reduced-motion: reduce) {
   .chip .dot { animation: none; }
 }
+
+/* Ruckus promos */
+.ruckus-strip {
+  position: absolute;
+  z-index: 6;
+  top: calc(78px + var(--safe-top));
+  right: 10px;
+  left: 10px;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 12px;
+  border-radius: 14px;
+  text-decoration: none;
+  color: #fff;
+  background: linear-gradient(90deg, #1d4ed8 0%, #2563eb 48%, #0ea5e9 100%);
+  box-shadow: 0 10px 28px rgba(37, 99, 235, 0.45), inset 0 1px 0 rgba(255,255,255,0.28);
+  border: 1px solid rgba(186, 230, 253, 0.45);
+  overflow: hidden;
+}
+.ruckus-strip::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 30%, rgba(255,255,255,0.22) 48%, transparent 66%);
+  transform: translateX(60%);
+  animation: ruckusShine 4.5s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes ruckusShine {
+  0%, 55% { transform: translateX(70%); }
+  80%, 100% { transform: translateX(-70%); }
+}
+.ruckus-badge {
+  flex: 0 0 auto;
+  background: #fff;
+  color: #1d4ed8;
+  font-weight: 800;
+  font-size: 12px;
+  border-radius: 999px;
+  padding: 4px 9px;
+  animation: ruckusPulse 1.8s ease-in-out infinite;
+}
+@keyframes ruckusPulse {
+  50% { transform: scale(1.05); box-shadow: 0 0 0 6px rgba(255,255,255,0.12); }
+}
+.ruckus-msg {
+  position: relative;
+  z-index: 1;
+  font-weight: 700;
+  font-size: 14px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+.ruckus-msg.swap {
+  opacity: 0;
+  transform: translateY(6px);
+}
+
+.identity {
+  top: calc(128px + var(--safe-top));
+}
+
+.ruckus-pill {
+  position: absolute;
+  z-index: 6;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: calc(92px + var(--safe-bottom));
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  max-width: calc(100% - 24px);
+  height: 32px;
+  padding: 0 14px;
+  border-radius: 999px;
+  text-decoration: none;
+  color: #eff6ff;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+  background: linear-gradient(90deg, #1d4ed8, #2563eb 55%, #38bdf8);
+  border: 1px solid rgba(186, 230, 253, 0.5);
+  box-shadow: 0 8px 22px rgba(37, 99, 235, 0.4);
+}
+
+.inspector {
+  bottom: calc(132px + var(--safe-bottom));
+}
+
+.ruckus-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 4px 0 14px;
+  padding: 14px;
+  border-radius: 16px;
+  text-decoration: none;
+  color: #fff;
+  background:
+    radial-gradient(420px 120px at 100% 0%, rgba(56, 189, 248, 0.45), transparent 60%),
+    linear-gradient(135deg, #1d4ed8, #2563eb 55%, #0284c7);
+  border: 1px solid rgba(186, 230, 253, 0.45);
+  box-shadow: 0 12px 28px rgba(29, 78, 216, 0.38);
+}
+.ruckus-card-kicker {
+  font-size: 16px;
+  font-weight: 800;
+}
+.ruckus-card-line {
+  font-size: 13px;
+  color: #dbeafe;
+  line-height: 1.5;
+}
+.ruckus-card-cta {
+  align-self: flex-start;
+  margin-top: 4px;
+  background: #fff;
+  color: #1d4ed8;
+  font-weight: 800;
+  font-size: 14px;
+  border-radius: 999px;
+  padding: 8px 14px;
+}
+
+.promo-modal {
+  position: absolute;
+  inset: 0;
+  z-index: 40;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: rgba(3, 6, 12, 0.62);
+}
+.promo-modal[hidden] { display: none; }
+.promo-card {
+  position: relative;
+  width: min(400px, 100%);
+  border-radius: 22px;
+  padding: 22px 18px 16px;
+  text-align: center;
+  color: #fff;
+  background:
+    radial-gradient(280px 140px at 50% 0%, rgba(56, 189, 248, 0.35), transparent 70%),
+    linear-gradient(180deg, #12306e, #0b1b3a 70%);
+  border: 1px solid rgba(96, 165, 250, 0.55);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+}
+.promo-close {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid rgba(255,255,255,0.18);
+  background: rgba(255,255,255,0.08);
+  color: white;
+  cursor: pointer;
+}
+.promo-emoji { font-size: 34px; line-height: 1; margin-bottom: 6px; }
+.promo-card h2 { margin: 0 0 8px; font-size: 24px; }
+.promo-card p { margin: 0 0 16px; color: #dbeafe; font-size: 15px; line-height: 1.7; }
+.promo-cta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 48px;
+  border-radius: 14px;
+  text-decoration: none;
+  color: white;
+  font-weight: 800;
+  font-size: 16px;
+  background: linear-gradient(180deg, #38bdf8, #2563eb 55%, #1d4ed8);
+  box-shadow: 0 10px 24px rgba(37, 99, 235, 0.45);
+}
+.promo-later {
+  margin-top: 8px;
+  width: 100%;
+  height: 42px;
+  border: 0;
+  background: transparent;
+  color: #dbeafe;
+  font-weight: 700;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+@media (max-width: 720px) {
+  .ruckus-strip {
+    top: calc(112px + var(--safe-top));
+    height: 40px;
+  }
+  .ruckus-msg { font-size: 12.5px; }
+  .identity {
+    top: calc(160px + var(--safe-top));
+  }
+  .ruckus-pill {
+    bottom: calc(168px + var(--safe-bottom));
+    left: auto;
+    right: 10px;
+    transform: none;
+    font-size: 11px;
+    height: 30px;
+    padding: 0 10px;
+  }
+  .inspector {
+    bottom: calc(206px + var(--safe-bottom));
+  }
+  .zoom {
+    bottom: calc(206px + var(--safe-bottom));
+  }
+}
+
+@media (min-width: 721px) {
+  .ruckus-strip {
+    top: 84px;
+    right: 16px;
+    left: 16px;
+  }
+  .identity {
+    top: 136px;
+  }
+  .ruckus-pill {
+    bottom: 96px;
+  }
+  .inspector {
+    bottom: 138px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ruckus-badge, .ruckus-strip::after { animation: none; }
+}
+
+@media (max-width: 720px) {
+  .ruckus-strip {
+    height: auto;
+    min-height: 44px;
+    padding: 6px 10px;
+    align-items: center;
+  }
+  .ruckus-msg {
+    white-space: normal;
+    overflow: visible;
+    text-overflow: unset;
+    line-height: 1.35;
+    font-size: 12px;
+  }
+  .inspector {
+    bottom: calc(248px + var(--safe-bottom));
+  }
+}
+
+@media (max-width: 720px) {
+  .inspector { bottom: calc(270px + var(--safe-bottom)); }
+}
+
+@media (max-width: 720px) {
+  .inspector {
+    left: auto;
+    right: 10px;
+    transform: none;
+    bottom: calc(206px + var(--safe-bottom));
+    max-width: calc(100% - 190px);
+  }
+}

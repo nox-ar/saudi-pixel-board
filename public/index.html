@@ -43,6 +43,12 @@
     </div>
   </header>
 
+
+  <a class="ruckus-strip" id="ruckusStrip" href="https://ruckusar.site" target="_blank" rel="noopener">
+    <span class="ruckus-badge">🏆 مسابقات</span>
+    <span class="ruckus-msg" id="ruckusMsg">مسابقات يومية وجوائز في Ruckus — شارك الآن ←</span>
+  </a>
+
   <button type="button" class="identity glass" id="identityBtn" aria-haspopup="dialog">
     <span class="identity-avatar" aria-hidden="true"></span>
     <span class="identity-copy">
@@ -63,6 +69,9 @@
     <span class="insp-sep" aria-hidden="true"></span>
     <span class="insp-who" id="inspWho">فارغ</span>
   </div>
+
+
+  <a class="ruckus-pill" href="https://ruckusar.site" target="_blank" rel="noopener">برعاية Ruckus • مسابقات وفعاليات يومية ↗</a>
 
   <footer class="dock glass">
     <div class="palette" id="palette" role="listbox" aria-label="الألوان"></div>
@@ -104,8 +113,26 @@
       <div><strong id="leadOnline">0</strong><span>متصل الآن</span></div>
       <div><strong id="leadTotal">0</strong><span>بيكسل موضوع</span></div>
     </div>
+
+    <a class="ruckus-card" href="https://ruckusar.site" target="_blank" rel="noopener">
+      <span class="ruckus-card-kicker">🏆 مسابقات وفعاليات Ruckus</span>
+      <span class="ruckus-card-line">مسابقات يومية، تحديات أسبوعية، ومجتمع عربي متكامل</span>
+      <span class="ruckus-card-cta">ادخل Ruckus الآن</span>
+    </a>
     <ol class="lead-list" id="leadList"></ol>
   </section>
+
+
+  <div class="promo-modal" id="promoModal" role="dialog" aria-modal="true" aria-labelledby="promoTitle" hidden>
+    <div class="promo-card">
+      <button type="button" class="promo-close" id="promoClose" aria-label="إغلاق">✕</button>
+      <div class="promo-emoji" aria-hidden="true">🔥</div>
+      <h2 id="promoTitle">فنان! تحب التحديات؟</h2>
+      <p>لا تفوتك مسابقات وجوائز Ruckus اليومية، شات وألعاب ومجتمع عربي رهيب.</p>
+      <a class="promo-cta" href="https://ruckusar.site" target="_blank" rel="noopener">جرّب Ruckus الآن</a>
+      <button type="button" class="promo-later" id="promoLater">كمّل رسم</button>
+    </div>
+  </div>
 
   <script src="/app.js"></script>
 </body>
